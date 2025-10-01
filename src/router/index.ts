@@ -1,10 +1,11 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import {createRouter, createWebHistory} from 'vue-router'
 import PostsPage from '@/pages/PostsPage.vue'
-import ParallelPage from '@/pages/ParallelPage.vue'
+
+const ParallelPage = () => import('@/pages/ParallelPage.vue') // lazy load
 
 const routes = [
-  { path: '/', name: 'Posts', component: PostsPage },
-  { path: '/parallel', name: 'Parallel', component: ParallelPage }
+  {path: '/', name: 'Posts', component: PostsPage},
+  {path: '/parallel', name: 'Parallel', component: ParallelPage}
 ]
 
 const router = createRouter({
